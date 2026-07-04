@@ -208,7 +208,7 @@ pub fn close_embodiment(world: &mut World, sprite: &str, out: &mut Vec<Value>) {
 }
 
 /// While a delegation (Task) is open, that embodiment is blocked — new tool
-/// calls belong to its newest open apprentice (see adapter README).
+/// calls belong to its newest open apprentice.
 fn active_sprite(world: &World, embodiment: &str) -> String {
     let mut newest = None;
     for (id, a) in &world.apprentices {

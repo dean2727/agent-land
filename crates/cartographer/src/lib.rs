@@ -346,6 +346,23 @@ mod tests {
     }
 
     #[test]
+    fn codex_native_tools_map_to_existing_districts() {
+        let t = tax();
+        // The Codex adapter emits these names verbatim (packages/adapters/codex);
+        // they must land in existing districts, never invent new ones.
+        assert_eq!(classify_tool(&t, &ToolRef { name: "shell", ..Default::default() }), "exec");
+        assert_eq!(classify_tool(&t, &ToolRef { name: "apply_patch", ..Default::default() }), "files");
+        assert_eq!(classify_tool(&t, &ToolRef { name: "web_search", ..Default::default() }), "web");
+        for collab in ["spawn_agent", "send_input", "wait", "close_agent"] {
+            assert_eq!(
+                classify_tool(&t, &ToolRef { name: collab, ..Default::default() }),
+                "delegation",
+                "collab tool {collab} should map to the guildhall"
+            );
+        }
+    }
+
+    #[test]
     fn archetypes_from_role_text() {
         assert_eq!(infer_archetype("Codes, builds and ships demo software"), "smith");
         assert_eq!(infer_archetype("Watches dashboards and pages on-call"), "watchkeeper");

@@ -19,11 +19,11 @@ rules:
   # --- exact tool names (strongest signal) ---
   - match: { tool_name: [Bash, Shell, Execute, run_command, execute_command] }
     domain: exec
-  - match: { tool_name: [Read, Write, Edit, Glob, Grep, NotebookEdit] }
+  - match: { tool_name: [Read, Write, Edit, Glob, Grep, NotebookEdit, apply_patch] }
     domain: files
-  - match: { tool_name: [WebSearch, WebFetch, navigate, computer, read_page] }
+  - match: { tool_name: [WebSearch, WebFetch, navigate, computer, read_page, web_search] }
     domain: web
-  - match: { tool_name: [Agent, Task, SendMessage, spawn_agent] }
+  - match: { tool_name: [Agent, Task, SendMessage, spawn_agent, send_input, wait, close_agent] }
     domain: delegation
   - match: { tool_name: [AskUserQuestion, request_approval, human_input] }
     domain: human

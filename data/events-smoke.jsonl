@@ -1,0 +1,1 @@
+{"id":"evt_8","received":"2026-07-04T05:10:44.733Z","alp":1,"type":"session.ended","agent_id":"agt_forge-runner","session_id":"ses_b","ts":"2026-07-04T05:10:44.732Z","payload":{"outcome":"timeout","synthesized":"server-idle-timeout"}}

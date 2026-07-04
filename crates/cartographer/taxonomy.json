@@ -14,9 +14,9 @@
   },
   "rules": [
     { "match": { "tool_name": ["Bash", "Shell", "Execute", "run_command", "execute_command", "BashOutput", "KillShell"] }, "domain": "exec" },
-    { "match": { "tool_name": ["Read", "Write", "Edit", "MultiEdit", "Glob", "Grep", "NotebookEdit", "LS"] }, "domain": "files" },
-    { "match": { "tool_name": ["WebSearch", "WebFetch", "navigate", "computer", "read_page", "get_page_text"] }, "domain": "web" },
-    { "match": { "tool_name": ["Agent", "Task", "SendMessage", "spawn_agent"] }, "domain": "delegation" },
+    { "match": { "tool_name": ["Read", "Write", "Edit", "MultiEdit", "Glob", "Grep", "NotebookEdit", "LS", "apply_patch"] }, "domain": "files" },
+    { "match": { "tool_name": ["WebSearch", "WebFetch", "navigate", "computer", "read_page", "get_page_text", "web_search"] }, "domain": "web" },
+    { "match": { "tool_name": ["Agent", "Task", "SendMessage", "spawn_agent", "send_input", "wait", "close_agent"] }, "domain": "delegation" },
     { "match": { "tool_name": ["AskUserQuestion", "request_approval", "human_input"] }, "domain": "human" },
     { "match": { "tool_name": ["CronCreate", "CronList", "CronDelete", "ScheduleWakeup", "schedule_task"] }, "domain": "scheduling" },
 

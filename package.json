@@ -6,6 +6,7 @@
   "description": "A living 2D world that visualizes what real AI agents are doing, mapped from their harnesses.",
   "scripts": {
     "server": "cargo run -p agent-land-server",
-    "test:e2e": "bash test/run-test.sh"
+    "test:e2e": "bash test/run-test.sh",
+    "test:codex": "node --test test/codex-adapter.test.js"
   }
 }
