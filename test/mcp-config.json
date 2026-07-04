@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "slack": {
+      "command": "node",
+      "args": ["/Users/deanorenstein/Documents/projects/agent-land/test/mock-slack-mcp.js"]
+    }
+  }
+}

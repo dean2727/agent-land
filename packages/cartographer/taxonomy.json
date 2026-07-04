@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "domains": {
+    "exec":        { "district": "forge",       "gesture": "hammer",   "equipment": "hammer" },
+    "files":       { "district": "archives",    "gesture": "shelve",   "equipment": "ledger" },
+    "web":         { "district": "observatory", "gesture": "spyglass", "equipment": "spyglass" },
+    "integration": { "district": "harbor",      "gesture": "crates",   "equipment": "rope" },
+    "messaging":   { "district": "post_office", "gesture": "letter",   "equipment": "mail_horn" },
+    "data":        { "district": "vault",       "gesture": "stamp",    "equipment": "key" },
+    "scheduling":  { "district": "clocktower",  "gesture": "wind",     "equipment": "pocket_watch" },
+    "delegation":  { "district": "guildhall",   "gesture": "bell",     "equipment": "horn" },
+    "human":       { "district": "town_square", "gesture": "wait",     "equipment": null },
+    "unknown":     { "district": "workshop",    "gesture": "tinker",   "equipment": null }
+  },
+  "rules": [
+    { "match": { "tool_name": ["Bash", "Shell", "Execute", "run_command", "execute_command", "BashOutput", "KillShell"] }, "domain": "exec" },
+    { "match": { "tool_name": ["Read", "Write", "Edit", "MultiEdit", "Glob", "Grep", "NotebookEdit", "LS"] }, "domain": "files" },
+    { "match": { "tool_name": ["WebSearch", "WebFetch", "navigate", "computer", "read_page", "get_page_text"] }, "domain": "web" },
+    { "match": { "tool_name": ["Agent", "Task", "SendMessage", "spawn_agent"] }, "domain": "delegation" },
+    { "match": { "tool_name": ["AskUserQuestion", "request_approval", "human_input"] }, "domain": "human" },
+    { "match": { "tool_name": ["CronCreate", "CronList", "CronDelete", "ScheduleWakeup", "schedule_task"] }, "domain": "scheduling" },
+
+    { "match": { "tool_name_glob": ["run_*", "exec_*", "*_shell"] }, "domain": "exec" },
+    { "match": { "tool_name_glob": ["*_file", "read_*", "write_*", "list_dir*"] }, "domain": "files" },
+    { "match": { "tool_name_glob": ["search_*", "fetch_*", "browse_*"] }, "domain": "web" },
+    { "match": { "tool_name_glob": ["send_*", "notify_*", "*_message"] }, "domain": "messaging" },
+
+    { "match": { "mcp_server": ["slack", "gmail", "discord", "twilio", "outlook", "claude_ai_slack"] }, "domain": "messaging" },
+    { "match": { "mcp_server": ["postgres", "mysql", "sqlite", "bigquery", "snowflake", "redis", "mongodb"] }, "domain": "data" },
+    { "match": { "mcp_server": ["github", "gitlab", "linear", "jira", "notion", "figma", "stripe", "asana"] }, "domain": "integration" },
+
+    { "match": { "description_keywords": ["shell", "command", "execute", "compile", "build"] }, "domain": "exec" },
+    { "match": { "description_keywords": ["search", "browse", "fetch", "crawl", "scrape", "web"] }, "domain": "web" },
+    { "match": { "description_keywords": ["email", "message", "notify", "sms", "chat", "slack"] }, "domain": "messaging" },
+    { "match": { "description_keywords": ["database", "query", "sql", "table", "records"] }, "domain": "data" },
+    { "match": { "description_keywords": ["schedule", "cron", "recurring", "timer", "remind"] }, "domain": "scheduling" },
+    { "match": { "description_keywords": ["file", "directory", "document", "folder"] }, "domain": "files" }
+  ],
+  "default": "unknown"
+}

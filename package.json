@@ -1,0 +1,11 @@
+{
+  "name": "agent-land",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A living 2D world that visualizes what real AI agents are doing, mapped from their harnesses.",
+  "scripts": {
+    "server": "node packages/server/server.js",
+    "test:e2e": "bash test/run-test.sh"
+  }
+}

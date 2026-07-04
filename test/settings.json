@@ -1,0 +1,30 @@
+{
+  "env": {
+    "AGENT_LAND_URL": "http://127.0.0.1:4123",
+    "AGENT_LAND_WORLD": "dev",
+    "AGENT_LAND_AGENT_ID": "agt_forge-runner"
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "node /Users/deanorenstein/Documents/projects/agent-land/packages/adapters/claude-code/hook.js", "timeout": 10 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node /Users/deanorenstein/Documents/projects/agent-land/packages/adapters/claude-code/hook.js", "timeout": 10 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "node /Users/deanorenstein/Documents/projects/agent-land/packages/adapters/claude-code/hook.js", "timeout": 10 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "node /Users/deanorenstein/Documents/projects/agent-land/packages/adapters/claude-code/hook.js", "timeout": 10 }] }
+    ],
+    "Notification": [
+      { "hooks": [{ "type": "command", "command": "node /Users/deanorenstein/Documents/projects/agent-land/packages/adapters/claude-code/hook.js", "timeout": 10 }] }
+    ],
+    "SubagentStop": [
+      { "hooks": [{ "type": "command", "command": "node /Users/deanorenstein/Documents/projects/agent-land/packages/adapters/claude-code/hook.js", "timeout": 10 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node /Users/deanorenstein/Documents/projects/agent-land/packages/adapters/claude-code/hook.js", "timeout": 10 }] }
+    ]
+  }
+}

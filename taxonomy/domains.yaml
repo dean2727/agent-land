@@ -1,0 +1,61 @@
+# Agent Land taxonomy v1 — tool/skill/MCP-server → capability domain → district.
+# Versioned data consumed by the Cartographer. Resolution order:
+#   manifest hint > exact tool name > glob > mcp server identity > description keywords > default.
+version: 1
+
+domains:
+  exec:       { district: forge,       gesture: hammer,    equipment: hammer }
+  files:      { district: archives,    gesture: shelve,    equipment: ledger }
+  web:        { district: observatory, gesture: spyglass,  equipment: spyglass }
+  integration:{ district: harbor,      gesture: crates,    equipment: rope }
+  messaging:  { district: post_office, gesture: letter,    equipment: mail_horn }
+  data:       { district: vault,       gesture: stamp,     equipment: key }
+  scheduling: { district: clocktower,  gesture: wind,      equipment: pocket_watch }
+  delegation: { district: guildhall,   gesture: bell,      equipment: horn }
+  human:      { district: town_square, gesture: wait,      equipment: null }
+  unknown:    { district: workshop,    gesture: tinker,    equipment: null }
+
+rules:
+  # --- exact tool names (strongest signal) ---
+  - match: { tool_name: [Bash, Shell, Execute, run_command, execute_command] }
+    domain: exec
+  - match: { tool_name: [Read, Write, Edit, Glob, Grep, NotebookEdit] }
+    domain: files
+  - match: { tool_name: [WebSearch, WebFetch, navigate, computer, read_page] }
+    domain: web
+  - match: { tool_name: [Agent, Task, SendMessage, spawn_agent] }
+    domain: delegation
+  - match: { tool_name: [AskUserQuestion, request_approval, human_input] }
+    domain: human
+  - match: { tool_name: [CronCreate, CronList, ScheduleWakeup, schedule_task] }
+    domain: scheduling
+
+  # --- globs ---
+  - match: { tool_name_glob: ["run_*", "exec_*", "*_shell"] }
+    domain: exec
+  - match: { tool_name_glob: ["*_file", "read_*", "write_*", "list_dir*"] }
+    domain: files
+  - match: { tool_name_glob: ["search_*", "fetch_*", "browse_*"] }
+    domain: web
+
+  # --- MCP server identity (each server is also a ship in the Harbor) ---
+  - match: { mcp_server: [slack, gmail, discord, twilio, outlook] }
+    domain: messaging
+  - match: { mcp_server: [postgres, mysql, sqlite, bigquery, snowflake, redis] }
+    domain: data
+  - match: { mcp_server: [github, gitlab, linear, jira, notion, figma, stripe] }
+    domain: integration
+
+  # --- description keywords (weakest signal, evaluated last) ---
+  - match: { description_keywords: [shell, command, execute, compile, build] }
+    domain: exec
+  - match: { description_keywords: [search, browse, fetch, crawl, scrape, web] }
+    domain: web
+  - match: { description_keywords: [email, message, notify, sms, chat] }
+    domain: messaging
+  - match: { description_keywords: [database, query, sql, table, records] }
+    domain: data
+  - match: { description_keywords: [schedule, cron, recurring, timer, remind] }
+    domain: scheduling
+
+default: unknown
