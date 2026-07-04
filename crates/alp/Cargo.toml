@@ -1,0 +1,12 @@
+[package]
+name = "agent-land-alp"
+version.workspace = true
+edition.workspace = true
+description = "ALP v1 shared protocol helpers. Contract lives in docs/protocol.md."
+
+[lib]
+name = "alp"
+path = "src/lib.rs"
+
+[dependencies]
+serde_json.workspace = true

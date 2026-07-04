@@ -1,0 +1,25 @@
+[package]
+name = "agent-land-server"
+version.workspace = true
+edition.workspace = true
+description = "Agent Land server — ingest + registry + world state + choreography fanout."
+
+[lib]
+name = "agent_land_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "agent-land-server"
+path = "src/main.rs"
+
+[dependencies]
+agent-land-alp = { path = "../alp" }
+agent-land-cartographer = { path = "../cartographer" }
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "time"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tower-http = { version = "0.6", features = ["fs", "cors"] }

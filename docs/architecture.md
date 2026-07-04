@@ -126,9 +126,16 @@ Priority order:
 - **Redis** (or in-process for Phase 0–1): live world state, pub/sub fanout.
 - Event log is the single source of truth; live state is always reconstructible.
 
-## Stack recommendation
+## Stack (as built)
 
-TypeScript monorepo (pnpm workspaces): shared ALP types between server, client, SDK,
-and adapters are the main win. Server: Node + Fastify + `ws`. Schemas: zod, with JSON
-Schema exported for non-JS emitters. Client: PixiJS + Vite. Python SDK is the one
-non-TS package, generated-schema-driven.
+- **Backend: Rust workspace** (`crates/`) — `alp` (protocol helpers), `cartographer`
+  (taxonomy → passport/district mapping, taxonomy.json embedded at compile time),
+  `server` (axum + tokio; SSE for the choreography stream). Typed world state,
+  deterministic choreography fold, unit-tested without HTTP.
+- **Client: plain Canvas 2D** (`packages/client`) — dumb by design, draws choreography
+  and the Gazette; served statically by the Rust server, no build step.
+- **Adapters: Node** (`packages/adapters/claude-code`) — hooks must start fast and run
+  anywhere with zero build step, so the emitter side stays script-land. Adapters speak
+  plain HTTP to the server; nothing links against the Rust code.
+- **Storage: JSONL event logs** (`data/events-<world>.jsonl`) + in-memory live state;
+  Postgres/Redis remain the Phase-2+ upgrade path described above.

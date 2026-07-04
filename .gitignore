@@ -1,0 +1,6 @@
+/target
+node_modules/
+test/server.log
+test/server.pid
+test/workdir/
+test/*.out

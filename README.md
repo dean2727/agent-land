@@ -40,21 +40,27 @@ telemetry. The one rule that governs everything in this repo:
 For a Claude Code agent, step 1–2 is a one-line installer that writes hook config —
 no agent code changes at all.
 
-## Planned repo layout
+## Repo layout
 
 ```
 agent-land/
-  docs/                     # you are here — design source of truth
-  taxonomy/                 # tool → capability-domain → district mapping data (yaml)
+  docs/                     # design source of truth
+  taxonomy/                 # tool → capability-domain → district mapping seed (yaml)
+  crates/                   # Rust workspace — the backend
+    alp/                    # ALP: shared protocol helpers + event validation
+    cartographer/           # manifest → passport, tool → district (+ taxonomy.json)
+    server/                 # ingest API, world state, choreography SSE fanout
   packages/
-    protocol/               # ALP: manifest + event schemas, shared TS types
-    cartographer/           # manifest → passport, event → choreography
-    server/                 # ingest API, world state, WebSocket fanout
-    client/                 # renderer (PixiJS, 2D isometric pixel)
-    sdk-js/                 # emitter SDK for JS/TS agents
+    client/                 # renderer (Canvas 2D), served by the server
     adapters/
-      claude-code/          # hooks-based adapter (installer, zero agent changes)
+      claude-code/          # hooks-based adapter (Node, zero agent changes)
+  data/                     # per-world event logs (JSONL), written by the server
+  test/                     # e2e run script, replay tool, mock Slack MCP
 ```
+
+Run it: `npm run server` (alias for `cargo run -p agent-land-server`) →
+http://127.0.0.1:4123, then `bash test/run-test.sh` to stream a real Claude Code
+run into the world.
 
 ## Roadmap
 

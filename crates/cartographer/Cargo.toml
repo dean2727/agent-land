@@ -1,0 +1,15 @@
+[package]
+name = "agent-land-cartographer"
+version.workspace = true
+edition.workspace = true
+description = "The mapping engine: tool → domain classification and manifest → Passport."
+
+[lib]
+name = "cartographer"
+path = "src/lib.rs"
+
+[dependencies]
+agent-land-alp = { path = "../alp" }
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true

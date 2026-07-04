@@ -12,8 +12,10 @@ mkdir -p "$ROOT/test/workdir"
 
 # 1. server (reuse if already up)
 if ! curl -sf "$AGENT_LAND_URL/health" >/dev/null 2>&1; then
+  echo "── building server"
+  (cd "$ROOT" && cargo build -q -p agent-land-server)
   echo "── starting server on :$PORT"
-  node "$ROOT/packages/server/server.js" >"$ROOT/test/server.log" 2>&1 &
+  "$ROOT/target/debug/agent-land-server" >"$ROOT/test/server.log" 2>&1 &
   echo $! > "$ROOT/test/server.pid"
   for _ in $(seq 1 30); do
     curl -sf "$AGENT_LAND_URL/health" >/dev/null 2>&1 && break
@@ -43,5 +45,5 @@ claude -p "$(cat "$ROOT/test/prompt.md")" \
   2>&1 | tail -5
 
 echo "── claude run finished. Event log:"
-tail -3 "$ROOT/packages/server/data/events-dev.jsonl" | head -3
+tail -3 "$ROOT/data/events-dev.jsonl" | head -3
 echo "── world still live at $AGENT_LAND_URL (stop server: kill \$(cat test/server.pid))"

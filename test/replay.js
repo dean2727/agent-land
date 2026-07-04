@@ -4,7 +4,7 @@
 //   node test/replay.js [jsonl] [world] [gap_ms] [session_filter]
 import { readFileSync } from 'node:fs';
 
-const [file = 'packages/server/data/events-dev.jsonl', world = 'replay',
+const [file = 'data/events-dev.jsonl', world = 'replay',
        gapMs = '1800', sessionFilter = ''] = process.argv.slice(2);
 const URL_BASE = process.env.AGENT_LAND_URL ?? 'http://127.0.0.1:4123';
 
